@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.19.1 (2026-12-02)
+
+### Fixed
+
+- **security:** Patch critical flaws in how Parc displays SVG images, handles text editing and stores site data
+
 ## 2.19.0 (2026-11-26)
 
 ### New

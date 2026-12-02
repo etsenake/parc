@@ -1,6 +1,19 @@
 {
   "releases": [
     {
+      "version": "2.19.1",
+      "build": 60,
+      "date": "2026-12-02",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "security",
+          "summary": "Patch critical flaws in how Parc displays SVG images, handles text editing and stores site data",
+          "breaking": false
+        }
+      ]
+    },
+    {
       "version": "2.19.0",
       "build": 59,
       "date": "2026-11-26",
