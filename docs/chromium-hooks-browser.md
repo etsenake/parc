@@ -206,12 +206,16 @@ code that answers lives in `Engine/ParcNative/` unless a path says otherwise.
   BrowserView, toast anchor or Views frame do nothing harmful in a native window. Touches
   `browser_view.cc`, `save_address_bubble_controller.h`, `chrome/test/BUILD.gn` for the owned
   lookup test target, `toast_controller.cc` and two page-info and file-access bubbles.
+  The safety-tip guard checks for a Views anchor before showing the bubble. Chromium's
+  separate teardown check avoids closing the widget while its WebContents is being destroyed.
 - **`native-fullscreen-window`**: leaving full screen recovers the window's original frame. The
   controller's pending transition and frame are private to
   `native_widget_ns_window_fullscreen_controller.{h,mm}`.
 - **`native-input-diagnostics-direct`**: opt-in input and accessibility probes at responder and
   accessibility branches no observer exposes, in four Cocoa, frame-host and accessibility files.
   The seven Cocoa mouse trace points call a same-layer Parc helper that handles filtering and logging.
+  The Cocoa mouse helper and the three accessibility paths read the diagnostics switch through
+  Parc's inline `ui/accessibility/parc_input_diagnostics.h` at each original decision point.
 - **`native-external-split-drop`**: dropping a link onto a page can open it in a split, because the
   content view has no drop callback. Touches `web_contents_view_cocoa.mm` and `ui/base/BUILD.gn`,
   which builds Parc's owned `ui/base/cocoa/content_drop_router`.

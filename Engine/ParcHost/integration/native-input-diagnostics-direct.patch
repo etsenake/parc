@@ -103,22 +103,15 @@
  #include "content/browser/media/webaudio/audio_context_manager_impl.h"
  #include "content/browser/navigation_or_document_handle.h"
  #include "content/browser/network/cross_origin_embedder_policy_reporter.h"
-@@ -465,6 +471,12 @@
--
-+
- namespace {
--
-+
-+bool ParcInputDiagnosticsEnabled() {
-+  return base::CommandLine::InitializedForCurrentProcess() &&
-+         base::CommandLine::ForCurrentProcess()->HasSwitch(
-+             "parc-input-diagnostics");
-+}
-+
- // Maximum amount of time to wait for beforeunload/unload handlers to be
- // processed by the renderer process.
- constexpr base::TimeDelta kUnloadTimeout = base::Milliseconds(500);
-@@ -3317,15 +3329,18 @@
+@@ -331,6 +337,7 @@
+ #include "ui/accessibility/ax_node_id_forward.h"
+ #include "ui/accessibility/ax_tree_update.h"
+ #include "ui/accessibility/ax_updates_and_events.h"
++#include "ui/accessibility/parc_input_diagnostics.h"
+ #include "ui/accessibility/platform/browser_accessibility_manager.h"
+ #include "ui/base/clipboard/clipboard_metadata.h"
+ #include "ui/base/ime/mojom/text_input_state.mojom.h"
+@@ -3317,15 +3324,18 @@
            LoadedWithCacheControlNoStoreHeader()
                ? BackForwardCacheImpl::kInCCNSContext
                : BackForwardCacheImpl::kNotInCCNSContext);
@@ -143,12 +136,12 @@
 -
 +
  void RenderFrameHostImpl::DisableBackForwardCache(
-@@ -4190,10 +4205,28 @@
+@@ -4190,10 +4200,28 @@
 -
 +
  void RenderFrameHostImpl::AccessibilityPerformAction(
      const ui::AXActionData& action_data) {
-+  const bool parc_trace = ParcInputDiagnosticsEnabled() &&
++  const bool parc_trace = ::parc::InputDiagnosticsEnabled() &&
 +                          action_data.action == ax::mojom::Action::kDoDefault;
 +  const std::string parc_tree = parc_trace ? GetAXTreeID().ToString() : "";
 +  const auto parc_frame = GetGlobalId();
@@ -174,7 +167,7 @@
    }
 -
 +
-@@ -4207,6 +4240,7 @@
+@@ -4207,6 +4235,7 @@
    // Don't perform the action if the WebContents is set to ignore input events.
    // See WebContents::IgnoreInputEvents for more information.
    if (delegate()->ShouldIgnoreInputEvents()) {
@@ -183,7 +176,7 @@
    }
 -
 +
-@@ -4220,6 +4254,7 @@
+@@ -4220,6 +4249,7 @@
      }
    }
 -
@@ -193,7 +186,7 @@
  }
 -
 +
-@@ -10697,7 +10732,7 @@
+@@ -10697,7 +10727,7 @@
        params->disposition, params->should_replace_current_entry,
        params->user_gesture, params->triggering_event_info,
        params->href_translate, std::move(blob_url_loader_factory),
@@ -205,39 +198,30 @@
  void RenderFrameHostImpl::GetAssociatedInterface(
 --- a/content/renderer/accessibility/render_accessibility_impl.cc
 +++ b/content/renderer/accessibility/render_accessibility_impl.cc
-@@ -10,8 +10,10 @@
- #include <string>
- #include <utility>
+@@ -12,6 +12,7 @@
 -
 +
-+#include "base/command_line.h"
  #include "base/debug/crash_logging.h"
  #include "base/functional/bind.h"
 +#include "base/logging.h"
  #include "base/metrics/histogram_macros.h"
  #include "base/task/common/task_annotator.h"
  #include "base/timer/elapsed_timer.h"
-@@ -42,6 +44,12 @@
+@@ -33,6 +34,7 @@
+ #include "ui/accessibility/ax_event_intent.h"
+ #include "ui/accessibility/ax_mode_histogram_logger.h"
+ #include "ui/accessibility/ax_tree_id.h"
++#include "ui/accessibility/parc_input_diagnostics.h"
+ #include "ui/gfx/geometry/vector2d_conversions.h"
 -
 +
- namespace {
--
-+
-+bool ParcInputDiagnosticsEnabled() {
-+  return base::CommandLine::InitializedForCurrentProcess() &&
-+         base::CommandLine::ForCurrentProcess()->HasSwitch(
-+             "parc-input-diagnostics");
-+}
-+
- // The minimum amount of time that should be spent in serializing code in order
- // to report the elapsed time as a URL-keyed metric.
- constexpr base::TimeDelta kMinSerializationTimeToSend = base::Milliseconds(100);
-@@ -321,7 +329,26 @@
+ using blink::WebAXContext;
+@@ -321,7 +323,26 @@
  }
 -
 +
  void RenderAccessibilityImpl::PerformAction(const ui::AXActionData& data) {
-+  const bool parc_trace = ParcInputDiagnosticsEnabled() &&
++  const bool parc_trace = ::parc::InputDiagnosticsEnabled() &&
 +                          data.action == ax::mojom::Action::kDoDefault;
 +  const auto* parc_web_frame =
 +      parc_trace && render_frame_ ? render_frame_->GetWebFrame() : nullptr;
@@ -260,7 +244,7 @@
      return;
    }
    // Update layout and AX first before attempting to perform the action.
-@@ -329,6 +356,7 @@
+@@ -329,6 +350,7 @@
 -
 +
    WebDocument document = GetMainDocument();
@@ -270,7 +254,7 @@
    }
 -
 +
-@@ -404,9 +432,13 @@
+@@ -404,9 +426,13 @@
      case ax::mojom::Action::kScrollRight:
      case ax::mojom::Action::kStitchChildTree:
      case ax::mojom::Action::kShowTooltip:
@@ -289,35 +273,28 @@
      case ax::mojom::Action::kReplaceSelectedText:
 --- a/ui/accessibility/platform/browser_accessibility_cocoa.mm
 +++ b/ui/accessibility/platform/browser_accessibility_cocoa.mm
-@@ -21,6 +21,8 @@
+@@ -21,6 +21,7 @@
  #include "base/apple/bridging.h"
  #include "base/apple/foundation_util.h"
  #include "base/apple/scoped_cftyperef.h"
-+#include "base/command_line.h"
 +#include "base/logging.h"
  #include "base/memory/raw_ptr.h"
  #include "base/metrics/histogram_functions.h"
  #include "base/metrics/histogram_macros.h"
-@@ -83,6 +85,12 @@
-     "back an AXTextMarker");
--
-+
- namespace {
-+bool ParcInputDiagnosticsEnabled() {
-+  return base::CommandLine::InitializedForCurrentProcess() &&
-+         base::CommandLine::ForCurrentProcess()->HasSwitch(
-+             "parc-input-diagnostics");
-+}
-+
- // Test-only attribute name used by accessibility dump tests to read
- // aria-actions custom-action names across the AXUIElementCopyAttributeValue
- // marshaling boundary (NSAccessibilityCustomAction is not marshalable).
-@@ -3365,17 +3373,32 @@
+@@ -39,6 +40,7 @@
+ #include "ui/accessibility/ax_range.h"
+ #include "ui/accessibility/ax_role_properties.h"
+ #include "ui/accessibility/ax_selection.h"
++#include "ui/accessibility/parc_input_diagnostics.h"
+ #include "ui/accessibility/platform/ax_platform_node.h"
+ #import "ui/accessibility/platform/ax_platform_node_mac.h"
+ #include "ui/accessibility/platform/ax_platform_tree_manager_delegate.h"
+@@ -3365,17 +3367,32 @@
  }
 -
 +
  - (BOOL)accessibilityPerformPress {
-+  const bool parc_trace = ParcInputDiagnosticsEnabled();
++  const bool parc_trace = ::parc::InputDiagnosticsEnabled();
 +  if (parc_trace) {
 +    LOG(ERROR) << "[ParcInput] phase=ax-native-press-enter";
 +  }

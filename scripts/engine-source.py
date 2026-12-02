@@ -46,13 +46,13 @@ SHIPPING_DEFINES = ('is_component_build=false is_official_build=true chrome_pgo_
                     'target_cpu="arm64" enable_dsyms=false use_remoteexec=false')
 SHIPPING_PGO_PROFILE = {
     "target": "mac-arm",
-    "name": "chrome-mac-arm-8127-1794355046-b82a3291b4e601ca7bb3204990dee47813d1054d-a059438ae17f35f9bd8a169ce1d97ef2ed8d5029.profdata",
-    "sha256": "7e57c60838e577ccf1e27993bfc320844892b1f990499342d36a22471b34ce2c",
+    "name": "chrome-mac-arm-8127-1796068412-4d4364959b650735aaff5c1ac01819b4d934e54c-c01477715b6f0db707371434f2faff0d2f17b540.profdata",
+    "sha256": "07e17a80d09d3f3096adfa29e4899303c1b68da1083a0554ff7fd7c7a7bfe799",
 }
 SHIPPING_V8_BUILTINS_PROFILE = {
-    "version": "15.8.62.31",
+    "version": "15.8.62.84",
     "name": "x64.profile",
-    "sha256": "fe25d0db99744740ffd1c91a50a4c17ea8732e2f3f72c7cecc72f36ea7a9c074",
+    "sha256": "a0fe248d7ae9726b9449858e383796f72a26748384c1576f99f72e9480812b49",
 }
 GIT = ["/usr/bin/git", "-c", "core.hooksPath=/dev/null", "-c", "init.templateDir="]
 READ_ONLY_GIT = {"GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_COUNT": "1",

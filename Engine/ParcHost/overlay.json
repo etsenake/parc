@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "id": "parc-chromium-direct",
-  "version": 804,
+  "version": 805,
   "source_root": "repository",
   "upstream": {
-    "chromium": "1de57fa19722fa6d6841d4f596c394d015580656"
+    "chromium": "5ff9b21a37fbc784561076fb23670ae4694bb605"
   },
   "build_targets": [
     "//parc:parc_framework",
@@ -374,7 +374,7 @@
     {
       "source": "Engine/ParcNative/native_startup_policy.h",
       "target": "parc/native/native_startup_policy.h",
-      "sha256": "ea5d97acc198251b629ca78d54051609f9876836ede9d8ad9c00776bdbd7b04d"
+      "sha256": "7afde652605677a86df79b6d03574460402eca1fb7f6c7cf9cc917a8cdef4544"
     },
     {
       "source": "Engine/ParcNative/native_engine_entry.mm",
@@ -3304,7 +3304,7 @@
     {
       "source": "Engine/ParcChromium/parc_cocoa_input_diagnostics.h",
       "target": "content/app_shim_remote_cocoa/parc_cocoa_input_diagnostics.h",
-      "sha256": "73b72a08be426cd6987d7735c1f9854c815ab362c5a4847ee4de583c033eb995"
+      "sha256": "859675446f87b4ab3ec1f77596eeb61f878bcd21129eccc19f45cd52b3ceb59c"
     },
     {
       "source": "Engine/ParcChromium/parc_paint_preview_pdf.h",
@@ -3325,6 +3325,11 @@
       "source": "tests/NativeWindowLookup/BUILD.gn",
       "target": "parc/tests/parc_native_window_lookup/BUILD.gn",
       "sha256": "2901b9da5614f7af41594ef6f64f1744f62824d7a40d024a2b3dd12a7eda3519"
+    },
+    {
+      "source": "Engine/ParcChromium/parc_input_diagnostics.h",
+      "target": "ui/accessibility/parc_input_diagnostics.h",
+      "sha256": "ab138de698cbe0b056b995c0497cf7f9a3c8d342cc1ae4c73bfc1f9a5ef771c1"
     }
   ],
   "patches": [
@@ -3396,8 +3401,8 @@
         },
         {
           "target": "content/browser/renderer_host/render_frame_host_impl.h",
-          "before_sha256": "8a4aa6ebf3918fd786bf9afe0aa044401d26a04716bd2deb5ad444852ff6b3e4",
-          "after_sha256": "3800a9750e38fd6b4d253223fcfff2966f532d5731033f6c37d6582e90d1d540"
+          "before_sha256": "cd4a6f75630cfa353e843c4d64bc4f8ce0c49fee4dfcabb09f0601f14d8a693b",
+          "after_sha256": "7995d24b2c777ea5cf73b02209d0b8e204d0d89f3938578158f27c66324c07e5"
         },
         {
           "target": "content/common/frame.mojom",
@@ -3678,7 +3683,7 @@
     },
     {
       "source": "Engine/ParcHost/integration/native-input-diagnostics-direct.patch",
-      "sha256": "1bd2e7df1c90a9fb50e386f5148707e302166baeaf7d29c214cfe0a00f96012d",
+      "sha256": "e507f9d4e847e9361c60c15aa6382a8991c46a2093392951c011da5016bdc20a",
       "files": [
         {
           "target": "content/app_shim_remote_cocoa/render_widget_host_view_cocoa.mm",
@@ -3687,18 +3692,18 @@
         },
         {
           "target": "content/browser/renderer_host/render_frame_host_impl.cc",
-          "before_sha256": "584c39ef534e1d8d6f7d6a5df91794dbbd71d427a7c518f044d98bf1634e44aa",
-          "after_sha256": "77931cdccd3587f5a25cfe48ac1edb39fd492907152fe36ce57df44cad620fbf"
+          "before_sha256": "ee330073971badcdabd7ca3527064cfeb439031c928befe1f280f5761662d8ff",
+          "after_sha256": "acd0bc702bf89567dc26b8c13f75edc3ba8e4439f6df90189080063a218f5b69"
         },
         {
           "target": "content/renderer/accessibility/render_accessibility_impl.cc",
           "before_sha256": "dfcd4430f859b1d134bff8196a1594bcf130ea6fd03d0988f1d9dae4a01b5179",
-          "after_sha256": "e7cce25a2e1a6f350b4097685bb7f9ef3b9edb01629960b7029ad38ad8704e2b"
+          "after_sha256": "56023cba4ad50c3da74fe9f802385fa809d5f9b108ee63b50cebe170f943ec23"
         },
         {
           "target": "ui/accessibility/platform/browser_accessibility_cocoa.mm",
           "before_sha256": "69920df4369e86ad9c9431c9d1c115a5473a11df8864b096f2ff0a5b90466d55",
-          "after_sha256": "8e36978eb8c37004866076ecf7ff6989fa09bde957e7c5551af5e1eecb603075"
+          "after_sha256": "5871dc4f9607fc3e75615f49520f4c3b6f5213f88a4f45965b81b13b3d401ec1"
         }
       ]
     },
@@ -4446,7 +4451,7 @@
     },
     {
       "source": "Engine/ParcHost/integration/top-band-color.patch",
-      "sha256": "1ecb8bdf373426851af7eeed26d011cf4f846b78a9c24fc3b580c4ac7d214a36",
+      "sha256": "e1edf06022a4d9435e37301e71f6c4449da6dc500dbe58b4979cc7c275aac88e",
       "files": [
         {
           "target": "third_party/blink/public/mojom/BUILD.gn",
@@ -4465,13 +4470,13 @@
         },
         {
           "target": "third_party/blink/renderer/core/frame/local_frame_view.cc",
-          "before_sha256": "bd62b7eb1a9a17c523627e0ecb87b00c85c2fb92b8ec79f481d89d7a4476240e",
-          "after_sha256": "d1483cb2980f6bd481394338fa9022bf0a3cc84baddbfbf917a68aa6b79feea9"
+          "before_sha256": "37c85e8d24983bbe7cb8daef7fcb809c1440e555a00b9c17b02d773a0bb4d63c",
+          "after_sha256": "ae6f3e5f01cbe54e8eb829e3ed63ff6b46be87d7e56f00300b8bbe610a570781"
         },
         {
           "target": "third_party/blink/renderer/core/dom/document.cc",
-          "before_sha256": "2e68305ae3385e746fbe5ad431374b775115f57b2f636ed197e9b838d3de0b6c",
-          "after_sha256": "0317e543dd75e0f53cd673fac1a9130a686939791a22bcb52b22e6e22417c8cc"
+          "before_sha256": "84a26d164ff0ea28a8196aa3166faeef1c1afdbb19e4c2611901232e8afa10e4",
+          "after_sha256": "8251c2f5001f04b992475a5bd75e26b3c9b0e1fed9aab3129afe59022400e1a7"
         },
         {
           "target": "third_party/blink/renderer/core/loader/document_loader.cc",
@@ -4498,7 +4503,7 @@
     },
     {
       "source": "Engine/ParcHost/integration/native-views-bubble-guards.patch",
-      "sha256": "27e396d083bbdd80f17b546d0d2a2b73c0698e7e7938d811735b74d0b95b1dd2",
+      "sha256": "9d1ed2a259c99a49bb6c15bb3a9cdfa005b531a117784a79f85c66c3ed4c303d",
       "files": [
         {
           "target": "chrome/browser/ui/toasts/toast_controller.cc",
@@ -4507,8 +4512,8 @@
         },
         {
           "target": "chrome/browser/ui/views/page_info/safety_tip_page_info_bubble_view.cc",
-          "before_sha256": "60e0780d2c2092a0edd2fcd4104a8b932b772014f2fcdf0761eef3888794f19c",
-          "after_sha256": "a91d947def49fc923d826b968d9ae28a9ac99bc51a2e3a270e9fe48d8810aa57"
+          "before_sha256": "94ce03fd3e2967564d29d4ebb4bf0d7b0a063324d0925c802f3941e459b6725d",
+          "after_sha256": "961a5516296b6ca7b1d63463c211ffaa77dd350eabe68a57fc95d4085d25807e"
         },
         {
           "target": "chrome/browser/ui/views/file_system_access/file_system_access_restore_permission_bubble_view.cc",
@@ -4635,7 +4640,7 @@
     },
     {
       "source": "Engine/ParcHost/integration/fairplay-media.patch",
-      "sha256": "90b69292d22f7dc03e60cd8e18abd75c559e4fb2454f8649f2c84c1d4b8b9faf",
+      "sha256": "4f298e377d539d213f1bfceafc13a28240fb816b9448596a33fe83f19dea8345",
       "files": [
         {
           "target": "components/cdm/renderer/external_clear_key_key_system_info.cc",
@@ -4929,8 +4934,8 @@
         },
         {
           "target": "third_party/blink/renderer/modules/encryptedmedia/media_keys.idl",
-          "before_sha256": "e9a226012b8d2ae7a21d99a4c1cf7f010ceb0963e10f368a74d1ee95b9bdefda",
-          "after_sha256": "d86222b3d45a5edcd39de8af5dc56ffc6f77ab765f0f7dbca8e4da5f3ee730de"
+          "before_sha256": "9c1187b324631e00dd88513d4502b7e324405a91ef510a13c4f226d95cdd4280",
+          "after_sha256": "96bb826cd5aff4ccd1d7bcb36454cca01e3c262160810f2c64ab121dd7b89893"
         },
         {
           "target": "third_party/blink/renderer/platform/media/key_system_config_selector.cc",
@@ -4989,8 +4994,8 @@
         },
         {
           "target": "content/test/BUILD.gn",
-          "before_sha256": "6b70bda6e1109346f1465aa90dc5dde0804e5d8f56f5dbca2095bf8439e480d6",
-          "after_sha256": "a57ff48ee99f62bfdd40d234cad875707dd47734400000a3a97dfa4a9e0756a2"
+          "before_sha256": "d29fb0e386c99c9e37e0f73c6bb75ff214d1783a6c3af3689a1d3ce3189b1614",
+          "after_sha256": "3196ef3691879abdb9ca5992692b158d0947e84b25c0da0be564161f76969e50"
         },
         {
           "target": "media/formats/mp4/fourccs.h",
@@ -5139,8 +5144,8 @@
         },
         {
           "target": "third_party/blink/renderer/platform/media/url_index.cc",
-          "before_sha256": "f7462ba02e952e84102adf8cd2fd32937c6290ff0f1f63deee949bbced435661",
-          "after_sha256": "3c9fa16f2c0992f9fe498c60536af139c77721039f59b776974cc4c8a54b17c5"
+          "before_sha256": "ffc0549c9c02c2a2614559037c0635c2de3e17188f33cb344fe647ab0ad9d807",
+          "after_sha256": "31bf2de6bfbe34545e9dcb63e2f339a0eeee0029d1e42adbe3fdb602ebd6c01e"
         },
         {
           "target": "third_party/blink/renderer/platform/media/multi_buffer_data_source.h",
@@ -5411,7 +5416,7 @@
     },
     {
       "source": "Engine/ParcHost/integration/fairplay-identity-blink-direct.patch",
-      "sha256": "4b478e2f6fc9dfa0b9bc606b1ee0ca033244d2c3890e738fae76c303ccbecf88",
+      "sha256": "767c5abfeb4b604bd573ac30a0fa565d18cb693e2afe84be70930ce195c393dc",
       "files": [
         {
           "target": "third_party/blink/renderer/bindings/core/v8/local_window_proxy.cc",
@@ -5470,8 +5475,8 @@
         },
         {
           "target": "third_party/blink/renderer/modules/encryptedmedia/media_key_session.cc",
-          "before_sha256": "e536bde15352634179a0ea2bd45d562b38b382c7fb169b224d43ae933eea0575",
-          "after_sha256": "e4b5c74cc33849934e22b7df8e226731edb63b6d7f41b07ad7c4c562628c1d1a"
+          "before_sha256": "12779eac968c31a5686b8a0aa2a3f8762d4444ad3b6a933c4d10f1bfa19cb81e",
+          "after_sha256": "b2ea9efd7811ec47d7d0ed44f57fb4d98c926be6589576d1f748362bb4bee710"
         },
         {
           "target": "third_party/blink/renderer/modules/webcodecs/audio_decoder.cc",
@@ -5495,8 +5500,8 @@
         },
         {
           "target": "third_party/blink/renderer/modules/encryptedmedia/media_keys.cc",
-          "before_sha256": "d7bdeed2c5dd9921fd04142022528474f8bde758a8969ba74f895f26bd36f3db",
-          "after_sha256": "76e524427371038a94f17eafb1a1655f7daa254ba330407ab302aa62f25c5ce7"
+          "before_sha256": "88ebe54cb21a95188a11e916cb8519857faa0892335b058276a35109f00bf7aa",
+          "after_sha256": "6d86db8b29f3f7477293b80ae9d62d668af2f1c7ec41e68383757ea28beda186"
         },
         {
           "target": "third_party/blink/renderer/modules/encryptedmedia/html_media_element_encrypted_media.cc",
@@ -5590,8 +5595,8 @@
         },
         {
           "target": "third_party/blink/renderer/modules/encryptedmedia/media_key_session.h",
-          "before_sha256": "c89463802cc5193655a37d49f437e927dc68d1a5fd245f0e2f112e36eaa09ce1",
-          "after_sha256": "577bcc1e9564a3c61ea0a201d7e4e4125c3ea099736dc2ca82aa9bacbdaf2cb6"
+          "before_sha256": "4a6286239dd21c82163aff80a08ce8d7827464db8112798ff8d2c77297a739e7",
+          "after_sha256": "3b26f7266684963075da2ef9fec41615afca59c5cab07f9d54122ffdc91fd212"
         },
         {
           "target": "third_party/blink/renderer/core/html/track/audio_track.idl",
@@ -5640,8 +5645,8 @@
         },
         {
           "target": "third_party/blink/renderer/core/html/track/cue_timeline.cc",
-          "before_sha256": "a008205b4c5bbd08f7d283cd90b8de4c7c88769da563481bcb730d2a713ca9e8",
-          "after_sha256": "e1f95182d9588f60e7ef579c39cd7c5951efbf8ea3e6405f3a500bc1d5c2309e"
+          "before_sha256": "835f0c0021030367b512499c944da0e59ad0f8359c149b7c579373a2dbba9341",
+          "after_sha256": "21ef2c40c6bac4e4da5f8b3ea69cead48a905f9a6983e04dcf11657d1893617c"
         },
         {
           "target": "third_party/blink/renderer/modules/mediasource/media_source_attachment_supplement.h",
@@ -5670,8 +5675,8 @@
         },
         {
           "target": "third_party/blink/renderer/modules/BUILD.gn",
-          "before_sha256": "fc71812609b445d418dbb6dcecf5cc605940e9004a19bab66ededc7ff418a847",
-          "after_sha256": "5eb38806b370cd9ca7665bca16f1767a2537daedb2d56fabe0485318c2ce5568"
+          "before_sha256": "4a8b3d26a59280cd314565130ffcf76e93b4eae7410712c32a536ea7d99f7666",
+          "after_sha256": "4d9e024ae861ef72ffdc35edba6e94b03b40ce7f8b4170efe6280be6c6b27159"
         },
         {
           "target": "third_party/blink/renderer/core/html/media/media_source_attachment.h",
@@ -5710,8 +5715,8 @@
         },
         {
           "target": "third_party/blink/renderer/core/exported/web_view_impl.cc",
-          "before_sha256": "80af090aba8a57a1aaff658dada2fcfdcc9c23496429975567e182173ecd5426",
-          "after_sha256": "46b42223c348c724811c2ea72dbc2ebe97973e2b231f1f642639780e9eeaa1b2"
+          "before_sha256": "9bf3d38d8ac8f7af26a250a5aace83e60e7a92ebe443bcfe59deb19a5393c661",
+          "after_sha256": "08da0cde3d79547125e1c830d43744a291ad7fa58d8262249ad5275b27b36fc7"
         },
         {
           "target": "third_party/blink/renderer/core/html/media/html_video_element.h",
@@ -5735,8 +5740,8 @@
         },
         {
           "target": "third_party/blink/renderer/core/html/media/media_remoting_interstitial.cc",
-          "before_sha256": "041a4ccf4696160b3bf772dbc0c46d1f3f842fac1f1a7e750e74772ccd6637a2",
-          "after_sha256": "b0ba72140a9b6cfe3b4b9c57645b3c829d3910825b450f347791a04aa64a1ca2"
+          "before_sha256": "e54ee2a0348b3d3b6ab6e979bf77c4d97ed94606b0d41f730234efe354921e9e",
+          "after_sha256": "61a6ac9eee7314c57453cefb79bfcbe2d249db8eb87eeb2b4656609f3666b41d"
         },
         {
           "target": "third_party/blink/renderer/core/html/media/media_remoting_interstitial.h",
@@ -5807,17 +5812,17 @@
     },
     {
       "source": "Engine/ParcHost/integration/fairplay-identity-workers.patch",
-      "sha256": "ba57f86293ee2347c6a614260026cd21c521a87aa4ea176b792a54232fb323d3",
+      "sha256": "696c2d751209916bc4930a13fde421132e99b7921f308ee58005e31bdf9b2016",
       "files": [
         {
           "target": "content/browser/service_worker/service_worker_version.cc",
-          "before_sha256": "e70dc5be98f0cf9cae0df5b65b2dc753292cc35cbd62cbcff53e88e9ac08d0b0",
-          "after_sha256": "8f1e3f02ddf9c86edd4690fd11cf7e0193c6a90f51c165560325d1fd38aa9ea9"
+          "before_sha256": "383ab529e75eb666ac92f7fcad91411e081dddc52586c5e95860fc51ce46b71e",
+          "after_sha256": "4704e54c304f25bc037937b470bd7b7793272c9d4405c34a3690437697b79363"
         },
         {
           "target": "content/browser/worker_host/shared_worker_host.cc",
-          "before_sha256": "5cc1ae2d23845591fbc7efc84b55fb1ebd618045f3f8dc3e0fdcee77e395f4cb",
-          "after_sha256": "4c0e1a00de7fa985dc5a84136de3199b249c7404ef1cdd067b25462ca7ba593b"
+          "before_sha256": "ebe5caf85eca741265212f73cc663ebdcbcaa9c8f505a4ebc8417ff39b546216",
+          "after_sha256": "1f168d1b52c7adc133758e2481017bfd626decea4ce204777aedb283ac649f07"
         },
         {
           "target": "content/browser/service_worker/service_worker_loader_helpers.cc",
@@ -5826,14 +5831,14 @@
         },
         {
           "target": "content/browser/worker_host/worker_script_fetcher.cc",
-          "before_sha256": "61f4f378df80f9f6ef7ad997f46b02b421a97607551d2fb36f61f46df79118aa",
-          "after_sha256": "086bffde1c4071c97166cc55c37da9d66cf32a860b9e7f3b1edc65636959c3d0"
+          "before_sha256": "ec5694b023a710f0e64597883ae80f9c0d6e408f2c0bf425df3817889e88c38f",
+          "after_sha256": "d9e0ba3c4601068a8b6fd1541befb7853f2d880c00545a99e1a61e47034b420c"
         }
       ]
     },
     {
       "source": "Engine/ParcHost/integration/fairplay-tracks.patch",
-      "sha256": "566dfc32facdbffd85dfc15a3ef00525ed993a6d40785e3495a0b2f3ed670b63",
+      "sha256": "61e9891245b9da90d5cdc1af526640b9e1061884f382b19a3ba62fd64ba0cd2b",
       "files": [
         {
           "target": "third_party/blink/renderer/core/html/track/text_track.idl",
@@ -5842,8 +5847,8 @@
         },
         {
           "target": "third_party/blink/renderer/core/html/track/text_track.cc",
-          "before_sha256": "4d85a258f6bc3535c3676d42a24524675961b8de666c0ac3970d343288c8d681",
-          "after_sha256": "0eec8dd2f53fe14f4706dc9000e2a0269ecdab7037540cb891b68edd3319571e"
+          "before_sha256": "244d40dda31b80d70ac2f27c3445cba3bc33dad201a8fa78ed5e293de1dd50e0",
+          "after_sha256": "21f5726507676502ef3cda8d31c98c0b1715e24bb76be449014b0ab7d37dbd80"
         },
         {
           "target": "third_party/blink/renderer/core/html/track/automatic_track_selection.cc",
@@ -5867,8 +5872,8 @@
         },
         {
           "target": "third_party/blink/renderer/core/html/track/text_track_list.cc",
-          "before_sha256": "fdf2891f4c382dfcf1f1a33a505868e5148599dd79f179188aa15864e418ac9b",
-          "after_sha256": "2e9c068bd74254038758dae0f4992c04e243b8d24f236e49d89b2dac8368e12c"
+          "before_sha256": "9dacd7f1bf14b3b2efa9a94cdfd44fec54d0fcfe662b6ee2917cf82415ab0aa4",
+          "after_sha256": "4c10c95a34c6d1ee1fee74d51cd662d07d5ad866feac1038505a42c6cb196b26"
         },
         {
           "target": "third_party/blink/renderer/core/html/track/vtt/vtt_parser.h",
@@ -5912,13 +5917,13 @@
         },
         {
           "target": "third_party/blink/renderer/core/html/track/vtt/vtt_cue.h",
-          "before_sha256": "5d4fe59b93531e50a755c360c70727fe8bdb1d2dc50976ee0215d4118c003550",
-          "after_sha256": "b706874991d5f2c0667b3e976ff115358bc2842f84300732f70c083e0a405a5f"
+          "before_sha256": "8ca196b47c9868b8b019e34808c31968e002d3b7c3d6ac2ba60bd4d256b437ea",
+          "after_sha256": "d58e19ea645cb030a2537908c561352d1045ed7a82cbc4c9a5aefd46e02c2c79"
         },
         {
           "target": "third_party/blink/renderer/core/html/track/vtt/vtt_cue.cc",
-          "before_sha256": "0e5f3bf7eab02fe87588a3eeaf7da19441f1623debd532a8bbe991739a2f7874",
-          "after_sha256": "3703a302455ae39b8ccbdb738f30d71835a26dfcc36cd25e554177aaa3fe63e9"
+          "before_sha256": "fd6fa78921c767ef5dd06a8e8613d651338ca9b7f931a50d75fc4227e6e23e5c",
+          "after_sha256": "9d61225d208cb266ddb18243cc7e85572df3f394933ad4df7b686b36593e04f7"
         }
       ]
     },
@@ -6023,8 +6028,8 @@
         },
         {
           "target": "third_party/blink/renderer/modules/webaudio/audio_context.h",
-          "before_sha256": "c1801e72a551e43371a068988b81ad3cbeae7d2b87430856760bb0159b4b7943",
-          "after_sha256": "29581c2308d8dea89e948ce9cf915528ebeb1c01c365fbe0c43bbe263b9204a0"
+          "before_sha256": "5542faad7cb653b800e8908f4556c1d196fe6ac9f22a64fdf9cab74a1b9576ad",
+          "after_sha256": "d831120b3e296d22dc170850b78b8480e3e75e6bf91af9f93301da82086baafa"
         },
         {
           "target": "components/global_media_controls/public/views/media_progress_view.cc",
@@ -6265,12 +6270,12 @@
     },
     {
       "source": "Engine/ParcHost/integration/native-auto-pip-host-occlusion-direct.patch",
-      "sha256": "8e929dbd23216647df0105bbb4be75223fee53077b6393256fdf2e5f7965796e",
+      "sha256": "9a78d0e254e4a25972cd88a8e7dc4daaf7e80dae08d85736af67f3e58c33ec3e",
       "files": [
         {
           "target": "chrome/browser/picture_in_picture/auto_picture_in_picture_tab_helper.cc",
-          "before_sha256": "b8bd1acf68dbd178c4dcc49f8c5d68aea3f34a2ec6a671650878bc430dc5ba8d",
-          "after_sha256": "930c15f7185bdfb2bcbbfe2dda0bf8be58795e6c3ad6d5e07a00800b714a111d"
+          "before_sha256": "afc4fcc83030402123955eda1c0c35f450fdd8f99f239c3d91c99a80ad75bb23",
+          "after_sha256": "c90d889841c07356956756c1095f44590362add7cd4d340e38eeb2aacb1e445e"
         },
         {
           "target": "chrome/browser/picture_in_picture/auto_picture_in_picture_tab_helper.h",
@@ -6941,8 +6946,8 @@
         },
         {
           "target": "chrome/browser/ui/BUILD.gn",
-          "before_sha256": "f58efa9dc6f09644b3f75006b909da8d1e5e64a95b7ee6005b519d682791f966",
-          "after_sha256": "6efec7cd6f203b18ec9756e1a4a16c77f66941a3df43bf26549e73517d96506e"
+          "before_sha256": "dad95d832893c5c29aa50efd5a4a43e7026d0e0899fb392893d3511efc429e16",
+          "after_sha256": "7cef5569306373504542119a899e22e31155bd67f07a7028d06a11970d888ed7"
         },
         {
           "target": "chrome/browser/renderer_context_menu/render_view_context_menu.cc",

@@ -2583,14 +2583,14 @@
 +
 -    if (!IsValidToFulfillPromise())
 -      return;
+-
+-    Resolve<IDLUndefined>();
 +    if (IsValidToFulfillPromise()) {
 +      Resolve<IDLUndefined>();
 +    }
 +    ParcSettled();
 +  }
--
 +
--    Resolve<IDLUndefined>();
 +  void CompleteWithError(WebContentDecryptionModuleException exception_code,
 +                         uint32_t system_code,
 +                         const WebString& error_message) override {
@@ -2620,7 +2620,7 @@
  };
 -
 +
- MediaKeySession::MediaKeySession(ScriptState* script_state,
+ MediaKeySession::MediaKeySession(ExecutionContext* execution_context,
 @@ -541,6 +561,11 @@
    //     |initDataType| is one of the registered values.)
    media::EmeInitDataType init_data_type =
@@ -2649,7 +2649,7 @@
 +
    // 6. Run the following steps asynchronously (done in updateTask())
    pending_actions_.push_back(
-@@ -1117,6 +1147,10 @@
+@@ -1120,6 +1150,10 @@
 -
 +
    // 5. Queue a task to fire a simple event named keystatuseschange
@@ -2661,10 +2661,11 @@
    Event* event = Event::Create(event_type_names::kKeystatuseschange);
    event->SetTarget(this);
    async_event_queue_->EnqueueEvent(FROM_HERE, *event);
-@@ -1129,6 +1163,16 @@
+@@ -1130,6 +1164,16 @@
+   //    may choose to skip this step if it knows resuming will fail.
+   // FIXME: Attempt to resume playback if |hasAdditionalUsableKey| is true.
    // http://crbug.com/413413
- }
--
++}
 +
 +void MediaKeySession::ParcUpdateSettled() {
 +  if (parc_pending_updates_ > 0 && --parc_pending_updates_ == 0 &&
@@ -2674,11 +2675,10 @@
 +    event->SetTarget(this);
 +    async_event_queue_->EnqueueEvent(FROM_HERE, *event);
 +  }
-+}
+ }
+-
 +
  const AtomicString& MediaKeySession::InterfaceName() const {
-   return event_target_names::kMediaKeySession;
- }
 --- a/third_party/blink/renderer/modules/webcodecs/audio_decoder.cc
 +++ b/third_party/blink/renderer/modules/webcodecs/audio_decoder.cc
 @@ -25,6 +25,8 @@
@@ -2812,24 +2812,24 @@
  #include "third_party/blink/renderer/core/html/media/html_media_element.h"
  #include "third_party/blink/renderer/core/typed_arrays/dom_array_buffer.h"
  #include "third_party/blink/renderer/modules/encryptedmedia/content_decryption_module_result_promise.h"
-@@ -272,6 +273,16 @@
-   DVLOG(MEDIA_KEYS_LOG_LEVEL)
-       << __func__ << "(" << this << ") " << v8_session_type.AsCStr();
+@@ -279,6 +280,15 @@
+     return nullptr;
+   }
 -
 +
 +  if (v8_session_type.AsEnum() ==
 +          V8MediaKeySessionType::Enum::kPersistentUsageRecord &&
-+      !(GetExecutionContext() &&
-+        IsParcSafariIdentityUserAgent(GetExecutionContext()->UserAgent()))) {
++      !IsParcSafariIdentityUserAgent(execution_context->UserAgent())) {
 +    exception_state.ThrowTypeError(
 +        "The provided value 'persistent-usage-record' is not a valid enum "
 +        "value of type MediaKeySessionType.");
 +    return nullptr;
 +  }
 +
-   // If the context for MediaKeys has been destroyed, fail.
-   if (!GetExecutionContext()) {
-     exception_state.ThrowDOMException(DOMExceptionCode::kInvalidAccessError,
+   // From https://w3c.github.io/encrypted-media/#dom-mediakeys-createsession
+-
++
+   // When this method is invoked, the user agent must run the following steps:
 --- a/third_party/blink/renderer/modules/encryptedmedia/html_media_element_encrypted_media.cc
 +++ b/third_party/blink/renderer/modules/encryptedmedia/html_media_element_encrypted_media.cc
 @@ -14,6 +14,7 @@
@@ -3651,7 +3651,7 @@
  };
 --- a/third_party/blink/renderer/modules/encryptedmedia/media_key_session.h
 +++ b/third_party/blink/renderer/modules/encryptedmedia/media_key_session.h
-@@ -116,6 +116,8 @@
+@@ -117,6 +117,8 @@
    // ScriptWrappable
    bool HasPendingActivity() const final;
 -
@@ -3662,7 +3662,7 @@
    void ContextDestroyed() override;
 -
 +
-@@ -179,6 +181,9 @@
+@@ -180,6 +182,9 @@
 -
 +
    HeapDeque<Member<PendingAction>> pending_actions_;
@@ -3943,7 +3943,7 @@
 +
    // Only allow timeouts of multiples of 1ms to prevent "polling-by-timer"
    // and excessive calls to `TimeMarchesOn`.
-@@ -265,6 +267,10 @@
+@@ -298,6 +300,10 @@
    // has not fired a timeupdate event at the element in the past 15 to 250ms...
    // NOTE: periodic 'timeupdate' scheduling is handled by HTMLMediaElement in
    // PlaybackProgressTimerFired().
@@ -3955,7 +3955,7 @@
 +
    // Explicitly cache vector sizes, as their content is constant from here.
    wtf_size_t missed_cues_size = missed_cues.size();
-@@ -441,6 +447,11 @@
+@@ -482,6 +488,11 @@
 -
 +
      cue->UpdatePastAndFutureNodes(movie_time);
@@ -3969,7 +3969,7 @@
 +
    SetCueTimestampEventTimer();
  }
-@@ -507,7 +518,7 @@
+@@ -548,7 +559,7 @@
  void CueTimeline::SetCueEventTimer() {
    auto const& media_element = MediaElement();
    if (!next_cue_event_.has_value() || media_element.paused() ||
@@ -3978,7 +3978,7 @@
      CancelCueEventTimer();
      return;
    }
-@@ -538,7 +549,8 @@
+@@ -579,7 +590,8 @@
    double constexpr kInfinity = std::numeric_limits<double>::infinity();
    auto const& media_element = MediaElement();
 -
@@ -4281,7 +4281,7 @@
      DCHECK(main_runner_->BelongsToCurrentThread());
 --- a/third_party/blink/renderer/modules/BUILD.gn
 +++ b/third_party/blink/renderer/modules/BUILD.gn
-@@ -524,6 +524,8 @@
+@@ -525,6 +525,8 @@
      "mediarecorder/track_recorder_unittest.cc",
      "mediarecorder/video_track_recorder_unittest.cc",
      "mediasession/media_session_test.cc",
@@ -4290,7 +4290,7 @@
      "mediastream/browser_capture_media_stream_track_test.cc",
      "mediastream/html_media_track_element_media_track_test.cc",
      "mediastream/html_user_media_element_media_stream_test.cc",
-@@ -803,6 +805,14 @@
+@@ -804,6 +806,14 @@
      "//v8",
    ]
 -
@@ -4505,15 +4505,15 @@
    // `ScreenCaptureWithoutGestureAllowedForOrigins` policy.
 --- a/third_party/blink/renderer/core/exported/web_view_impl.cc
 +++ b/third_party/blink/renderer/core/exported/web_view_impl.cc
-@@ -134,6 +134,7 @@
- #include "third_party/blink/renderer/core/frame/web_remote_frame_impl.h"
+@@ -135,6 +135,7 @@
  #include "third_party/blink/renderer/core/fullscreen/fullscreen.h"
+ #include "third_party/blink/renderer/core/geometry/dom_rect.h"
  #include "third_party/blink/renderer/core/html/forms/html_text_area_element.h"
 +#include "third_party/blink/renderer/core/html/media/parc_page_media_state.h"
  #include "third_party/blink/renderer/core/html/html_plugin_element.h"
  #include "third_party/blink/renderer/core/html/plugin_document.h"
  #include "third_party/blink/renderer/core/html_names.h"
-@@ -1620,6 +1621,10 @@
+@@ -1688,6 +1689,10 @@
                                    WebView* web_view) {
    WebViewImpl* web_view_impl = To<WebViewImpl>(web_view);
    WebSettings* settings = web_view->GetSettings();
@@ -4630,7 +4630,7 @@
    CreateServiceWorkerProvider() {
 --- a/third_party/blink/renderer/core/html/media/media_remoting_interstitial.cc
 +++ b/third_party/blink/renderer/core/html/media/media_remoting_interstitial.cc
-@@ -70,6 +70,51 @@
+@@ -73,6 +73,51 @@
      cast_text_message_->setInnerText(GetVideoElement().GetLocale().QueryString(
          IDS_MEDIA_REMOTING_CAST_TEXT, remote_device_friendly_name));
    }
@@ -4682,7 +4682,7 @@
    if (toggle_interstitial_timer_.IsActive())
      toggle_interstitial_timer_.Stop();
    state_ = kVisible;
-@@ -118,7 +163,9 @@
+@@ -121,7 +166,9 @@
    toggle_interstitial_timer_.Stop();
    if (IsVisible()) {
      // Show interstitial except the |toast_message_|.
@@ -4693,7 +4693,7 @@
      cast_icon_->RemoveInlineStyleProperty(CSSPropertyID::kDisplay);
      cast_text_message_->RemoveInlineStyleProperty(CSSPropertyID::kDisplay);
      toast_message_->SetInlineStyleProperty(CSSPropertyID::kDisplay,
-@@ -168,6 +215,7 @@
+@@ -174,6 +221,7 @@
    visitor->Trace(cast_icon_);
    visitor->Trace(cast_text_message_);
    visitor->Trace(toast_message_);

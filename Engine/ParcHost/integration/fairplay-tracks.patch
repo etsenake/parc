@@ -25,7 +25,7 @@
 +
 --- a/third_party/blink/renderer/core/html/track/text_track.cc
 +++ b/third_party/blink/renderer/core/html/track/text_track.cc
-@@ -112,7 +112,8 @@
+@@ -115,7 +115,8 @@
 -
 +
  bool TextTrack::IsVisualKind() const {
@@ -390,7 +390,7 @@
  #include "third_party/blink/renderer/bindings/core/v8/v8_align_setting.h"
  #include "third_party/blink/renderer/bindings/core/v8/v8_line_align_setting.h"
  #include "third_party/blink/renderer/bindings/core/v8/v8_position_align_setting.h"
-@@ -157,6 +160,20 @@
+@@ -164,6 +167,20 @@
    // Applies CSS override style from user settings.
    void ApplyUserOverrideCSSProperties();
 -
@@ -414,7 +414,7 @@
 +
 -
 +
-@@ -231,6 +248,9 @@
+@@ -238,6 +255,9 @@
    Member<VTTCueBackgroundBox> cue_background_box_;
    Member<VTTCueBox> display_tree_;
 -
@@ -439,7 +439,7 @@
  #include <cmath>
 -
 +
-@@ -873,6 +875,8 @@
+@@ -895,6 +897,8 @@
    if (!region()) {
      VTTDisplayParameters display_parameters = CalculateDisplayParameters();
      display_tree_->ApplyCSSProperties(display_parameters);

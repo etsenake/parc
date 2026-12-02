@@ -42,7 +42,8 @@ constexpr char kPolicyDisabled[] =
     "ExtensionsPinnedByDefault,SkillsEnabled,GoogleSearchAiModeWorkspace,"
     "ContextualTasksSidePanel,ThreeDSecureTelemetry";
 constexpr char kPolicyEnabled[] =
-    "CertificateTransparencyAskBeforeEnabling,WebContentsDiscard";
+    "CertificateTransparencyAskBeforeEnabling,DragThresholdRequiresMouseMovement,"
+    "WebContentsDiscard";
 void CheckStartupPolicy() {
   base::CommandLine actual(base::FilePath("/fixture/Parc"));
   actual.AppendSwitchASCII("disable-features", "UserDisabledFeature");
@@ -93,8 +94,9 @@ void CheckStartupPolicy() {
   opt_in.AppendSwitchASCII(
       "enable-features",
       "FedCm,*LiveCaption,MerchantTrust<Study.Group:p/v,HistoryEmbeddings");
-  opt_in.AppendSwitchASCII("disable-features",
-                           "CertificateTransparencyAskBeforeEnabling");
+  opt_in.AppendSwitchASCII(
+      "disable-features",
+      "CertificateTransparencyAskBeforeEnabling,DragThresholdRequiresMouseMovement");
   parc::ApplyNativeStartupPolicy(opt_in);
   Expect(opt_in.GetSwitchValueASCII("enable-features") ==
              "FedCm,*LiveCaption,MerchantTrust<Study.Group:p/v,"
@@ -102,7 +104,8 @@ void CheckStartupPolicy() {
          "explicit enables are kept; an explicitly disabled default enable is not "
          "re-added");
   Expect(opt_in.GetSwitchValueASCII("disable-features") ==
-             "CertificateTransparencyAskBeforeEnabling,HistoryEmbeddings,"
+             "CertificateTransparencyAskBeforeEnabling,DragThresholdRequiresMouseMovement,"
+             "HistoryEmbeddings,"
              "Glic,GlicActorUi,AutofillActorMode,LensOverlay,"
              "TranslateRankerQuery,TranslateRankerEnforcement,"
              "CentralizedInfoBarFramework,TranslateTrigger,"

@@ -5,23 +5,17 @@
 
 #include <stdint.h>
 
-#include "base/command_line.h"
 #include "base/logging.h"
+#include "ui/accessibility/parc_input_diagnostics.h"
 
 namespace {
-
-inline bool ParcInputDiagnosticsEnabled() {
-  return base::CommandLine::InitializedForCurrentProcess() &&
-         base::CommandLine::ForCurrentProcess()->HasSwitch(
-             "parc-input-diagnostics");
-}
 
 inline void ParcTraceMouse(NSView* view,
                     NSEvent* event,
                     const char* phase,
                     bool hit_self = false,
                     bool open_mouse_down = false) {
-  if (!ParcInputDiagnosticsEnabled() ||
+  if (!::parc::InputDiagnosticsEnabled() ||
       (event.type != NSEventTypeLeftMouseDown &&
        event.type != NSEventTypeLeftMouseUp)) {
     return;

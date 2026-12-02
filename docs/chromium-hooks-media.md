@@ -140,7 +140,9 @@ immediately after the cue box receives its default CSS; cue mutation notificatio
   merges shell and page states Parc keeps apart and goes quiet while not observing; entry's wait for
   the renderer's hidden acknowledgement starts and is cancelled at seven private points. Only that
   acknowledgement is a hook; the patch adds a host-occlusion setter in
-  `auto_picture_in_picture_tab_helper.{h,cc}`.
+  `auto_picture_in_picture_tab_helper.{h,cc}`. When the window becomes visible, Chromium posts a
+  weak task before closing an open automatic picture-in-picture window. The task rechecks
+  tab activity, page visibility and Parc's host-window occlusion.
 - **`document-pip-minimum-size`**: Blink clamps script-requested sizes before the browser sees them;
   `third_party/blink/common/widget/constants.cc` keeps the global 52-pixel minimum.
 - **`native-document-pip-content-settings`**: a document picture-in-picture window has no Views frame
@@ -156,10 +158,14 @@ immediately after the cue box receives its default CSS; cue mutation notificatio
   lives in Parc's media element supplement and its `decodingInfo` answers in a Parc navigator
   supplement, leaving one gate each in `autoplay_policy.cc` and `media_capabilities.cc`. It spans
   78 Blink core, modules, bindings and IDL files; the element's algorithm is private to Blink.
+  `MediaKeys::createSession` checks the lifetime of the keys' owning execution context before
+  Parc reads that context's user agent to accept or reject a persistent usage record.
 - **`fairplay-tracks`**: Safari's text, audio and video track behaviour in 17 Blink track, cue and
   binding files. The in-band media types compile in owned `media/base/parc_inband_tracks.cc`, in
   the same media component. Generic cue styling leaves one direct owned helper call at the cue
   box's existing CSS application point; its style storage and mutation notifications stay on VTTCue.
+  In-band track removal uses Chromium's shared erase-before-detach path. Blink snapshots the
+  cues before removal so callbacks can change the track list safely.
 - **`top-band-color`**: the top-band tracker's event hooks at frame install, post-canvas sampling,
   parsing, LCP, new documents and resource loads, with its Blink build registration and Mojo target,
   in seven frame, document, loader and BUILD files. A lifecycle observer runs before canvas onpaint,

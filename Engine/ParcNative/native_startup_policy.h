@@ -25,6 +25,7 @@ inline constexpr const char* kExcludedFeatures[] = {
 };
 inline constexpr const char* kBaselineEnabledFeatures[] = {
     "CertificateTransparencyAskBeforeEnabling",
+    "DragThresholdRequiresMouseMovement",
 };
 inline constexpr const char* kParcEnabledFeatures[] = {
     "WebContentsDiscard",

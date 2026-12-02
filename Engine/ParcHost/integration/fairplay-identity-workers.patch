@@ -8,7 +8,7 @@
  #include "content/public/browser/service_worker_context.h"
  #include "content/public/browser/service_worker_external_request_result.h"
  #include "content/public/common/content_client.h"
-@@ -248,7 +249,26 @@
+@@ -249,7 +250,26 @@
    return control;
  }
 -
@@ -37,7 +37,7 @@
 +
  constexpr base::TimeDelta ServiceWorkerVersion::kTimeoutTimerDelay;
  constexpr base::TimeDelta ServiceWorkerVersion::kStartNewWorkerTimeout;
-@@ -2824,6 +2844,12 @@
+@@ -2878,6 +2898,12 @@
    ContentBrowserClient* browser_client = GetContentClient()->browser();
    params->user_agent = browser_client->GetUserAgent();
    params->ua_metadata = browser_client->GetUserAgentMetadata();
@@ -60,7 +60,7 @@
  #include "content/public/browser/permission_controller.h"
  #include "content/public/browser/permission_descriptor_util.h"
  #include "content/public/browser/service_worker_context.h"
-@@ -505,6 +506,14 @@
+@@ -517,6 +518,14 @@
                                     .GetWebExposedIsolationInfo()
                                     .is_isolated();
 -
@@ -76,7 +76,7 @@
    // Send the CreateSharedWorker message.
    factory_.Bind(std::move(factory));
    factory_->CreateSharedWorker(
-@@ -512,9 +521,8 @@
+@@ -524,9 +533,8 @@
        instance_.worker_storage_key().origin(),
        creator_policy_container_host_ &&
            creator_policy_container_host_->policies().is_web_secure_context,

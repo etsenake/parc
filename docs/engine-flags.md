@@ -58,8 +58,10 @@ starts page translation on its own.
 
 Defaults applied only when the command line has not explicitly named a feature:
 
-- Enabled: `CertificateTransparencyAskBeforeEnabling` and `WebContentsDiscard`.
-  The latter preserves the same WebContents during idle-tab discard.
+- Parc enables `CertificateTransparencyAskBeforeEnabling`, `DragThresholdRequiresMouseMovement`
+  and `WebContentsDiscard`. Webpage mouse drags use the pointer’s movement on screen,
+  so scrolling under a held pointer cannot start an accidental drag. Idle-tab discard
+  keeps the same WebContents.
 - Disabled: `MacAppCodeSignClone`, `MacAppCodeSignCloneRenameAsBundle`, `FedCm`,
   `AutofillServerCommunication`, `PreloadMediaEngagementData`, `BrowsingTopics`,
   `NetworkTimeServiceQuerying`, `LiveCaption`, `MerchantTrust`,

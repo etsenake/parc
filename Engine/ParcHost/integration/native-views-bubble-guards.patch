@@ -26,7 +26,7 @@
  #include "chrome/browser/ui/views/page_info/page_info_view_factory.h"
  #include "chrome/grit/theme_resources.h"
  #include "components/security_state/core/security_state.h"
-@@ -231,6 +232,10 @@
+@@ -233,6 +234,10 @@
    if (!browser) {
      return;
    }
