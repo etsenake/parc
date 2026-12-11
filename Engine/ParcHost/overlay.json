@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "parc-chromium-direct",
-  "version": 805,
+  "version": 806,
   "source_root": "repository",
   "upstream": {
     "chromium": "5ff9b21a37fbc784561076fb23670ae4694bb605"
@@ -4503,7 +4503,7 @@
     },
     {
       "source": "Engine/ParcHost/integration/native-views-bubble-guards.patch",
-      "sha256": "9d1ed2a259c99a49bb6c15bb3a9cdfa005b531a117784a79f85c66c3ed4c303d",
+      "sha256": "a113013d8e63a8b2ea6e5217dab7aeb440a9563150229e7ae6880cebe0608ca0",
       "files": [
         {
           "target": "chrome/browser/ui/toasts/toast_controller.cc",
@@ -4519,6 +4519,11 @@
           "target": "chrome/browser/ui/views/file_system_access/file_system_access_restore_permission_bubble_view.cc",
           "before_sha256": "ea0fbcb05988859f6a7f62788f5b69e986595ef688981b141770a6cd5fd907a3",
           "after_sha256": "b733b4faefad8618858972cbca0dfa17b772df82b39b336f81d3219993c6697d"
+        },
+        {
+          "target": "chrome/browser/ui/views/storage/storage_pressure_bubble_view.cc",
+          "before_sha256": "58564eeef3ba09bb2701f80a3ab9519403b9fb82eafdb3ec8df0d97146d046cb",
+          "after_sha256": "2fcfb919b76ebf82c196800a1534f4e47fd32b3c3bbef520d5cf2aa300cc045d"
         }
       ]
     },

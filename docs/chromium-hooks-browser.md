@@ -205,9 +205,10 @@ code that answers lives in `Engine/ParcNative/` unless a path says otherwise.
 - **`native-window-lookup-direct`**, **`native-views-bubble-guards`**: callers that expect a
   BrowserView, toast anchor or Views frame do nothing harmful in a native window. Touches
   `browser_view.cc`, `save_address_bubble_controller.h`, `chrome/test/BUILD.gn` for the owned
-  lookup test target, `toast_controller.cc` and two page-info and file-access bubbles.
-  The safety-tip guard checks for a Views anchor before showing the bubble. Chromium's
-  separate teardown check avoids closing the widget while its WebContents is being destroyed.
+  lookup test target, `toast_controller.cc` and three Views bubbles (safety-tip, file-access
+  restore and storage-pressure). Each bubble guard returns early when a native window has no
+  Views `BrowserView` anchor. Chromium's separate teardown check avoids closing the widget
+  while its WebContents is being destroyed.
 - **`native-fullscreen-window`**: leaving full screen recovers the window's original frame. The
   controller's pending transition and frame are private to
   `native_widget_ns_window_fullscreen_controller.{h,mm}`.
